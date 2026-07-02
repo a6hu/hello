@@ -7,7 +7,7 @@ This document summarizes the implementation of PIC64GX1000 microcontroller emula
 
 ## Files Created
 
-### 1. `/home/achu/achu/kiro/qemu-11.0.2/include/hw/riscv/pic64gx.h`
+### 1. `/qemu-11.0.2/include/hw/riscv/pic64gx.h`
 **Purpose:** Header file defining the PIC64GX machine structure and memory map constants.
 
 **Key Contents:**
@@ -56,7 +56,7 @@ This document summarizes the implementation of PIC64GX1000 microcontroller emula
 
 ---
 
-### 2. `/home/achu/achu/kiro/qemu-11.0.2/hw/riscv/pic64gx.c`
+### 2. `qemu-11.0.2/hw/riscv/pic64gx.c`
 **Purpose:** Main implementation file for PIC64GX machine initialization.
 
 **Key Functions:**
@@ -107,7 +107,7 @@ Configures machine class properties:
 
 ---
 
-### 3. `/home/achu/achu/kiro/qemu-11.0.2/hw/riscv/Kconfig`
+### 3. `/qemu-11.0.2/hw/riscv/Kconfig`
 **Updated:** Added configuration option for PIC64GX machine.
 
 ```kconfig
@@ -135,7 +135,7 @@ config PIC64GX
 
 ---
 
-### 4. `/home/achu/achu/kiro/qemu-11.0.2/hw/riscv/meson.build`
+### 4. `qemu-11.0.2/hw/riscv/meson.build`
 **Updated:** Added pic64gx.c to the build system.
 
 ```meson
@@ -235,7 +235,7 @@ The implementation generates a complete device tree including:
 
 ### Building QEMU
 ```bash
-cd /home/achu/achu/kiro/qemu-11.0.2
+cd /qemu-11.0.2
 mkdir -p build
 cd build
 ../configure --target-list=riscv64-softmmu --enable-debug
@@ -306,12 +306,6 @@ make -j$(nproc)
 
 ---
 
-## References
-
-- **PIC64GX1000 Data Sheet:** `/home/achu/achu/kiro/PIC64GX1000/PIC64GX1000-64-bit-Microprocessor-Data-Sheet-DS50003724.pdf`
-- **Product Overview:** `/home/achu/achu/kiro/PIC64GX1000/PIC64GX1000-Product-Overview-DS00005492.pdf`
-- **RISC-V White Paper:** `/home/achu/achu/kiro/PIC64GX1000/64-bit_RISC-V_Embedded_Microprocessors_White_Paper.pdf`
-- **Linux Boot White Paper:** `/home/achu/achu/kiro/PIC64GX1000/PIC64GX_Linux_Boot_Time_White_Paper.pdf`
 
 ---
 
@@ -327,12 +321,6 @@ make -j$(nproc)
 
 ---
 
-## Compilation Status
 
-⚠️ **Note:** The current implementation has I2C initialization issues that need to be resolved. The code compiles with warnings related to I2C bus initialization. These are being addressed in the next iteration.
 
 ---
-
-**Document Version:** 1.0  
-**Date:** July 2, 2026  
-**Author:** QEMU PIC64GX Port Team
